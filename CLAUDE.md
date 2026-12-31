@@ -31,21 +31,27 @@ Set a status to `Approved` only after the user says yes in the chat. Details: `s
 
 ## Rules
 
-- **LiveKit docs, not memory.** Use the `livekit-docs` MCP server and the `livekit-agents` skill before writing LiveKit code. Check Docker setup against the docs too.
+- **LiveKit docs, not memory.** Use the `livekit-docs` MCP server and the LiveKit skills in `.claude/skills/` before writing LiveKit code (start with `building-livekit-agents`; for tests, `testing-livekit-agents`). Check Docker setup against the docs too.
+  Our own rules win over the skills: no commits, pull requests or deploys by Claude, and no code without an approved plan. Update the skills with `lk skills update`.
 - **Proof before "done".** Run the tests and show the output. A bug fix starts with a failing test.
 - **Git: the user commits, not Claude.** Never run `git commit` or `git push`. At the end of a piece of work, give the user a ready-to-copy commit message. Never add `Co-Authored-By` or any Claude/AI attribution.
   **One commit per spec, only when its plan.md is `Tested` end to end.** No separate commits for docs-only edits
-  (glossary, progress log, CLAUDE.md, commands): they wait and go into the next spec's commit.
+  (recap, progress log, CLAUDE.md, commands): they wait and go into the next spec's commit.
 - **Branches: one per feature, no `develop`.** ⏸ **PAUSED** (user, 2026-11-25): work on `main` and skip
   the branch checks until the user says to start using branches. When on: each spec gets a branch named like its folder,
   e.g. `dental_receptionist/002-clinic-facts`, made from the latest `main`. Never build on `main`.
   Finished work goes to `main` through a Pull Request that the user merges. Steps: `specs/README.md`.
 - **Secrets.** Never read, print or change `.env`. Code loads it with python-dotenv. New key names go in `.env.example` (empty values).
 
-## Glossary
+## Recap (`RECAP.md`)
 
-`GLOSSARY.md` — one file, grouped by topic, A-Z inside each group. Each entry: 2-3 simple lines.
-Add terms the user asks for. When a new key term comes up, **suggest** adding it (don't add without asking).
+The user opens `RECAP.md` first, to remember where they are before starting the next lesson.
+- **When:** update it each time a lesson or chapter is finished, together with `/log-progress`. No need to ask.
+- **"Start here" (top):** always true today: where I am, what works, in progress, next lesson. Add a row to "The story so far".
+- **One section per lesson, in this order:** Summary (1-2 sentences) · What we built (with spec link) · The words · Remember.
+- **The words stay in their lesson.** Explain each new term in one simple line, in the section where it was learned. No separate term list.
+- Keep it short: about 5-9 words per lesson, only the ones needed to go on. Diary details go in `progress/log.md`.
+- There is no glossary any more (deleted 2026-12-31). Everything goes in the recap.
 
 ## Commands
 
@@ -53,7 +59,9 @@ Add terms the user asks for. When a new key term comes up, **suggest** adding it
 - uv workspace: each agent is a package listed in the root `pyproject.toml` (`[tool.uv.workspace] members`). Add a package to one agent: `uv add --package <name> <package>` · root dev tools: `uv add --dev <package>`
 - Stack (LiveKit server + agents, local mode): `docker compose up -d` · `docker compose ps` (livekit healthy) · `docker compose logs -f <service>` · `docker compose down` · after code changes: `docker compose up -d --build <service>`
 - Cloud mode (same agents, LiveKit Cloud): `docker compose -f docker-compose.yml -f docker-compose.cloud.yml up -d <service>`
-- Talk to an agent on the local server: `lk token create --url ws://localhost:7880 --api-key devkey --api-secret secret --join --room <new-room> --identity patient --agent <agent_name> --open meet` (new room name each time). `lk` defaults to the Cloud project.
+- Talk to an agent on the local server: `lk token create --url ws://localhost:7880 --api-key devkey --api-secret secret --join --room <new-room> --identity patient --agent <agent_name> --open meet` (new room name each time).
+- `lk` 3: a command with `--api-key` and `--api-secret` uses that key (our local server). Without them it uses your LiveKit Cloud sign-in: `lk cloud auth`, lasts 30 days.
+- Maya speaks only when someone in the room is **listening**. The demo bot (`lk room join --publish-demo`) doesn't listen, so she stays silent with it. That is normal.
 - Console mode (terminal, no server, use headphones): `uv run python -m dental_receptionist.agent console`
 - Watch a call (only the `[call]` lines; Docker logs are JSON): `docker compose logs -f --no-log-prefix dental_receptionist | jq -R -r 'fromjson? | select((.message // "") | startswith("[call]")) | .message'`
 - Tests that need the server, the agent container, or an API key are skipped (not failed) when it is missing.

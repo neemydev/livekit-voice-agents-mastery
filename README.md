@@ -10,7 +10,7 @@
 
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![LiveKit Agents](https://img.shields.io/badge/LiveKit-Agents-1FD5F9)](https://docs.livekit.io/agents/)
-[![LiveKit server](https://img.shields.io/badge/LiveKit%20server-v1.13.11-1FD5F9)](https://github.com/livekit/livekit)
+[![LiveKit server](https://img.shields.io/badge/LiveKit%20server-v1.14.1-1FD5F9)](https://github.com/livekit/livekit)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
 [![uv](https://img.shields.io/badge/uv-package%20manager-DE5FE9)](https://docs.astral.sh/uv/)
 [![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)](tests/)
@@ -34,7 +34,7 @@ Each project is a real voice agent you can talk to. They get harder as the cours
 
 | | Project | What it is | Status |
 |:---:|---|---|:---:|
-| 🦷 | `agents/dental_receptionist/` | A voice receptionist that books dental appointments | 🔜 Next |
+| 🦷 | `agents/dental_receptionist/` | Maya, a voice receptionist. Answers questions about the clinic today; booking comes next | 🚧 In progress |
 | 🍽️ | `agents/restaurant/` | A multi-agent restaurant system: greeting, ordering, payment | ⏳ Planned |
 | 🏥 | `agents/healthcare/` | A healthcare voice agent | ⏳ Planned |
 | 📞 | `agents/contact_center/` | An AI-powered contact center | ⏳ Planned |
@@ -51,7 +51,7 @@ You speak, the LiveKit server forwards your audio to the agent, and the agent ta
        alt="Animation of one voice turn: you speak, the LiveKit server (SFU) forwards your audio to the voice agent, STT turns it into text, the LLM writes a reply, TTS turns the reply into speech, and the server forwards it back to you." />
 </p>
 
-New to these words? See the [glossary](GLOSSARY.md).
+New to these words? The [recap](RECAP.md) explains them, lesson by lesson.
 
 ## 🚀 Quick start
 
@@ -119,13 +119,13 @@ Each step writes a file, and each file is approved before the next step starts.
 
 ```text
 .
-├── agents/              # the four voice agents (coming next)
+├── agents/              # the voice agents (dental receptionist so far)
 ├── docs/readme/         # README animations + the script that draws them
 ├── infra/livekit/       # local LiveKit server settings
 ├── specs/               # intent → spec → plan for every feature
 ├── tests/               # pytest tests
 ├── progress/            # learning diary and course tracker
-├── GLOSSARY.md          # every key term, in 2-3 simple lines
+├── RECAP.md             # start here: what I learned, lesson by lesson
 └── docker-compose.yml   # starts everything with one command
 ```
 
@@ -135,7 +135,7 @@ Each step writes a file, and each file is approved before the next step starts.
 |---|---|
 | 🎓 Main course | [LiveKit Academy](https://www.livekit-academy.com/courses) |
 | 🧪 How we work | [AI-native SDLC playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook) |
-| 📖 Glossary | [`GLOSSARY.md`](GLOSSARY.md) |
+| 📖 Recap | [`RECAP.md`](RECAP.md) |
 | 📅 Learning diary | [`progress/log.md`](progress/log.md) |
 | ✅ Course tracker | [`progress/course-tracker.md`](progress/course-tracker.md) |
 

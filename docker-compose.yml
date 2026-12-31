@@ -7,7 +7,7 @@
 services:
   livekit:
     # The official LiveKit server image, PINNED to one version so it can't change under us.
-    image: livekit/livekit-server:v1.13.11
+    image: livekit/livekit-server:v1.14.1
     # Tell the server where its settings file is (inside the container).
     command: --config /etc/livekit.yaml
     volumes:

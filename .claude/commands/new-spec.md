@@ -17,7 +17,7 @@ If the project is not clear, ask which one.
 4. Show it and ask for approval. Only when they say yes, set Status to `Approved`.
 
 **Stage 2 - spec.md**
-5. Research: search the `livekit-docs` MCP server, load the `livekit-agents` skill, and check the matching course lesson.
+5. Research: search the `livekit-docs` MCP server, load the `building-livekit-agents` skill, and check the matching course lesson.
 6. Copy `specs/_templates/spec.md` and fill it in. Put doc links under "What the docs say". Flag anything unclear under "Concerns".
 7. Explain it simply. Discuss. Set Status to `Approved` only after the user says yes.
 

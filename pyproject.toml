@@ -11,8 +11,8 @@ dependencies = ["dental-receptionist"]
 
 [dependency-groups]
 dev = [
-    # Below 2.0: livekit-agents 1.8 needs livekit-api < 2. (Was >=2.0.1 before the agent existed.)
-    "livekit-api>=1.2.0",
+    # Our server tests use this. livekit-agents 1.9.7 needs version 2.1 or newer. (Spec infra/002)
+    "livekit-api>=2.1.0",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
 ]

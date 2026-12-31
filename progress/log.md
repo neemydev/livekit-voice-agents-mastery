@@ -4,6 +4,27 @@ Newest entry at the top. Each entry: what we did, what we learned, what is next.
 
 ---
 
+## 2026-12-31 — LiveKit upgrade, and a recap instead of a glossary (infra 002)
+
+**Done**
+- Read the LiveKit December emails and compared the docs with this repo. New topics are in `progress/course-tracker.md`.
+- Spec `infra/002`, now **Tested**: Agents 1.9.7, server v1.14.1, `lk` 3.0.2, 10 new LiveKit skills.
+- Tests before and after each step. Final run: 50 of 51 at first. The voice speed test missed by 0.03 s, then passed 2 of 2 repeat runs.
+- New `RECAP.md`: one section per lesson. It replaces `GLOSSARY.md`, which is deleted.
+
+**Learned**
+- Upgrade one thing at a time. Then you know which one broke something.
+- Run the same check on the old and new versions before you blame the upgrade.
+- An unclear judge test fails at random. "No team name" made the judge reject "Bright Smile Dental".
+- LiveKit waits to speak until someone in the room is listening.
+- `lk` 3 signs in with your account by default. Local commands with `--api-key` don't need it.
+
+**Next**
+- Small dental plan: fix the wording of `test_steers_off_topic_back`.
+- `/lesson voice-ai-foundations` chapter 5: tools.
+
+---
+
 ## 2026-11-27 — Maya: better instructions and clinic facts (dental receptionist 003 + 004)
 
 **Done**
